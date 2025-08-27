@@ -9,6 +9,7 @@ export default defineConfig({
     viewport: { width: 1280, height: 720 },
     ignoreHTTPSErrors: true,
     trace: 'on-first-retry',
+    screenshot: 'on-first-failure',
     baseURL: 'https://enotes.pointschool.ru',
     navigationTimeout: 30*1000,
   },

@@ -29,23 +29,21 @@ test.describe('Tests for store with empty basket', () => {
 
   test('Test case 1. Transfer to an empty basket.', async ({ page }) => {
     expect(await productsPage.getCountNotesInBasket()).toEqual('0');
-    await productsPage.basketDropdown.click();
-    expect(await productsPage.basketDropdown).toBeVisible();
-    await productsPage.goBasketButton.click();
+    await productsPage.openDropdown();
+    await productsPage.goBasketButton();
     await expect(page).toHaveURL(/basket/);
   });
 
   for (const productsResult of productsCase) {
-    test.only(`${productsResult.text}`, async ({ page, context }) => {
+    test(`${productsResult.text}`, async ({ page, context }) => {
         await productsPage.mockBasket(productsResult.mock);
-        await productsPage.buyProduct.click();
+        await productsPage.buyProduct();
         expect(await productsPage.getCountNotesInBasket()).toEqual(productsResult.count);
-        await productsPage.basketDropdown.click();
+        await productsPage.openDropdown();
         expect(await productsPage.getScreenshot()).toMatchSnapshot();
-        await productsPage.goBasketButton.click();
+        await productsPage.goBasketButton();
         await expect(page).toHaveURL(/basket/);
-        await productsPage.pause();
-    })
+      })
     };
 });
 
@@ -66,12 +64,11 @@ test.describe('Tests for store with not empty basket', () => {
 
     test('Test case 4. Go to the basket with 9 different products.', async ({ page }) => {
         await productsPage.mockBasket(otherProducts);
-        await productsPage.buyProduct.click();
+        await productsPage.buyProduct();
         expect(await productsPage.getCountNotesInBasket()).toEqual('9');
-        await productsPage.basketDropdown.click();
+        await productsPage.openDropdown();
         expect(await productsPage.getScreenshot()).toMatchSnapshot();
-        await productsPage.goBasketButton.click();
+        await productsPage.goBasketButton();
         await expect(page).toHaveURL(/basket/);
-        await productsPage.pause();
     });
   });
