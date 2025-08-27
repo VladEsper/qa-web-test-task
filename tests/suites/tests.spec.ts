@@ -30,14 +30,15 @@ test.describe('Tests for store with empty basket', () => {
   test('Test case 1. Transfer to an empty basket.', async ({ page }) => {
     expect(await productsPage.getCountNotesInBasket()).toEqual('0');
     await productsPage.basketDropdown.click();
-    // expect(await productsPage.getScreenshot()).toMatchSnapshot();
+    expect(await productsPage.basketDropdown).toBeVisible();
     await productsPage.goBasketButton.click();
     await expect(page).toHaveURL(/basket/);
   });
 
   for (const productsResult of productsCase) {
-    test(`${productsResult.text}`, async ({ page, context }) => {
+    test.only(`${productsResult.text}`, async ({ page, context }) => {
         await productsPage.mockBasket(productsResult.mock);
+        await productsPage.buyProduct.click();
         expect(await productsPage.getCountNotesInBasket()).toEqual(productsResult.count);
         await productsPage.basketDropdown.click();
         expect(await productsPage.getScreenshot()).toMatchSnapshot();
@@ -63,8 +64,9 @@ test.describe('Tests for store with not empty basket', () => {
       await loginPage.login(config.credentials.username, config.credentials.password);
     });
 
-    test.only('Test case 4. Go to the basket with 9 different products.', async ({ page }) => {
+    test('Test case 4. Go to the basket with 9 different products.', async ({ page }) => {
         await productsPage.mockBasket(otherProducts);
+        await productsPage.buyProduct.click();
         expect(await productsPage.getCountNotesInBasket()).toEqual('9');
         await productsPage.basketDropdown.click();
         expect(await productsPage.getScreenshot()).toMatchSnapshot();

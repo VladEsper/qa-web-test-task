@@ -19,11 +19,10 @@ export class LoginPage extends BasePage {
 
   async login(username: string, password: string): Promise<void> {
     await this.enterButton.click();
-    await this.page.waitForTimeout(1000);
     await this.usernameInput.click();
-    await this.page.keyboard.type(username);
+    await this.page.keyboard.type(username, {delay: 1000});
     await this.passwordInput.click();
-    await this.page.keyboard.type(password);    
+    await this.page.keyboard.type(password, {delay: 1000});
     await this.loginButton.click();
   }
 }

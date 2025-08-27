@@ -7,6 +7,7 @@ export class ProductsPage extends BasePage {
 	readonly productsPage: Page;
     readonly countInBasket: Locator;
 	readonly dropDownBasket: Locator;
+    readonly buyProduct: Locator;
 
 	constructor(page: Page) {
 		super(page);
@@ -15,6 +16,7 @@ export class ProductsPage extends BasePage {
 		this.productsPage = page;
         this.countInBasket = page.locator('#dropdownBasket').locator('span');
 		this.dropDownBasket = page.locator('//*[@aria-labelledby="dropdownBasket"]');
+        this.buyProduct = page.locator('[data-product="1"]').getByRole('button')
 	}
 
 	async getCountNotesInBasket(): Promise<any> {
@@ -23,6 +25,7 @@ export class ProductsPage extends BasePage {
     }
 
 	async getScreenshot(): Promise<any> {
-		return await this.dropDownBasket.screenshot({type: 'png'});
+		await this.dropDownBasket.isVisible();
+		return await this.dropDownBasket.screenshot({type: 'png', timeout: 2000});
 	}
 }
