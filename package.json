@@ -1,0 +1,36 @@
+{
+  "name": "qa-web-test-task",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "report:open": "playwright show-report playwright-report",
+    "clean": "rm -rf playwright-report screenshots",
+    "test:allure": "npx playwright test && allure generate allure-results --clean && allure open allure-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VladEsper/qa-web-test-task.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/VladEsper/qa-web-test-task/issues"
+  },
+  "homepage": "https://github.com/VladEsper/qa-web-test-task#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.3.0",
+    "allure-playwright": "^3.3.3",
+    "playwright-html-reporter": "^0.1.11"
+  }
+}
